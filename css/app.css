@@ -1,0 +1,120 @@
+/* АРМА ERP — фірмовий стиль: графіт щита, золото тризуба. Без зовнішніх залежностей. */
+:root{
+  --ink:#10141d; --panel:#171d2a; --panel-2:#1e2635;
+  --paper:#f4f2ec; --card:#ffffff; --line:#e3ded2;
+  --gold:#d9a413; --gold-soft:#f3e3ae; --navy:#182338;
+  --tx:#22252c; --mut:#6d7482; --ok:#1c7c4c; --bad:#a8352c;
+  --mono:"SF Mono",Consolas,"Liberation Mono",monospace;
+  --serif:Georgia,"Times New Roman",serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:var(--sans);color:var(--tx);background:var(--paper);font-size:15px;line-height:1.45}
+a{color:var(--navy)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;color:var(--ink);letter-spacing:.01em}
+h1{font-size:26px;margin:.2em 0 .6em}
+h2{font-size:19px;margin:1.2em 0 .5em}
+
+.shell{display:grid;grid-template-columns:264px 1fr;min-height:100vh}
+.sidebar{background:linear-gradient(180deg,#0f1420 0%,#151c2b 100%);color:#cfd5e2;
+  display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.brand{display:flex;gap:12px;align-items:center;padding:20px 18px 16px;border-bottom:1px solid #232c40}
+.brand img{width:44px;height:auto}
+.brand-t{font-family:var(--serif);font-size:20px;color:var(--gold);letter-spacing:.14em}
+.brand-s{font-size:10.5px;color:#8e97a9;line-height:1.35;text-transform:uppercase;letter-spacing:.05em}
+.sidebar nav{padding:14px 10px;flex:1}
+.sidebar nav a{display:block;color:#cfd5e2;text-decoration:none;padding:9px 12px;border-radius:6px;
+  margin:2px 0;font-size:14px;border-left:3px solid transparent}
+.sidebar nav a:hover{background:#1c2537}
+.sidebar nav a.act{background:#202b41;border-left-color:var(--gold);color:#fff}
+.nav-sec{font-size:10.5px;text-transform:uppercase;letter-spacing:.12em;color:#77809a;margin:16px 12px 4px}
+.sidebar-user{border-top:1px solid #232c40;padding:14px 18px;font-size:13px}
+.u-name{color:#fff;font-weight:600}
+.u-role{color:var(--gold);font-family:var(--mono);font-size:11px;margin:2px 0 8px;text-transform:uppercase}
+.u-actions{display:flex;gap:12px;align-items:center}
+.u-actions a{color:#9aa3b6;font-size:12.5px}
+.linkbtn{background:none;border:none;color:#9aa3b6;font-size:12.5px;cursor:pointer;padding:0;text-decoration:underline}
+
+.main{padding:26px 32px;max-width:1500px}
+.flash{padding:10px 14px;border-radius:6px;margin-bottom:14px;font-size:14px}
+.flash-ok{background:#e5f2e9;color:var(--ok);border:1px solid #bfdcc9}
+.flash-error{background:#f9e7e5;color:var(--bad);border:1px solid #ecc6c1}
+
+/* auth */
+.auth-wrap{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  background:radial-gradient(1200px 600px at 50% -10%,#22304e 0%,#0f1420 60%);padding:20px}
+.auth-card{background:var(--card);border-radius:10px;padding:34px 36px;width:100%;max-width:420px;
+  box-shadow:0 18px 50px rgba(0,0,0,.45)}
+.auth-card .brand{border:none;padding:0 0 18px;justify-content:center}
+.auth-card h1{font-size:21px;text-align:center;margin:0 0 4px}
+.auth-sub{text-align:center;color:var(--mut);font-size:13px;margin-bottom:20px}
+
+/* forms */
+label{display:block;font-size:12.5px;color:var(--mut);margin:12px 0 4px;font-weight:600}
+input[type=text],input[type=password],input[type=email],input[type=date],input[type=number],
+textarea,select{width:100%;padding:9px 11px;border:1px solid #cfc9ba;border-radius:6px;
+  font-size:14px;font-family:var(--sans);background:#fff;color:var(--tx)}
+textarea{min-height:74px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--gold-soft);border-color:var(--gold)}
+.btn{display:inline-block;background:var(--navy);color:#fff;border:none;border-radius:6px;
+  padding:10px 20px;font-size:14px;cursor:pointer;text-decoration:none;font-weight:600}
+.btn:hover{background:#223252}
+.btn-gold{background:var(--gold);color:#1a1608}
+.btn-gold:hover{background:#c2920f}
+.btn-sm{padding:6px 12px;font-size:12.5px}
+.btn-ghost{background:transparent;color:var(--navy);border:1px solid #b9b2a1}
+.btn-ghost:hover{background:#ece8dd}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.form-grid .full{grid-column:1/-1}
+.form-actions{margin-top:22px;display:flex;gap:12px}
+
+/* cards / KPI */
+.kpi-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin:14px 0 22px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:16px 18px;position:relative;overflow:hidden}
+.kpi::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--gold)}
+.kpi .k-label{font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.kpi .k-value{font-family:var(--serif);font-size:26px;color:var(--ink);margin-top:6px}
+.kpi .k-sub{font-size:12px;color:var(--mut);margin-top:4px}
+.kpi.neg::before{background:var(--bad)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:18px 20px;margin-bottom:18px}
+.panel h2{margin-top:0}
+.grid-2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:1100px){.grid-2{grid-template-columns:1fr}.shell{grid-template-columns:220px 1fr}}
+
+/* tables */
+table.data{width:100%;border-collapse:collapse;font-size:13.5px;background:var(--card)}
+table.data th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-weight:600;font-size:12px;
+  text-transform:uppercase;letter-spacing:.04em;position:sticky;top:0}
+table.data td{padding:8px 10px;border-bottom:1px solid #eee7d8;vertical-align:top}
+table.data tr:hover td{background:#faf7ee}
+td.num,th.num{text-align:right;font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:11.5px;font-weight:600}
+.tag-ok{background:#e5f2e9;color:var(--ok)}
+.tag-bad{background:#f9e7e5;color:var(--bad)}
+.tag-mut{background:#edeae0;color:var(--mut)}
+.toolbar{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:14px}
+.toolbar .grow{flex:1}
+.toolbar label{margin:0 0 4px}
+.crumbs{font-size:13px;color:var(--mut);margin-bottom:6px}
+.crumbs a{color:var(--mut)}
+
+/* картка договору */
+.def-list{display:grid;grid-template-columns:290px 1fr;gap:6px 16px;font-size:14px}
+.def-list dt{color:var(--mut);font-size:12.5px}
+.def-list dd{margin:0;white-space:pre-wrap}
+.month-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.month-cell{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;text-decoration:none;color:var(--tx)}
+.month-cell:hover{border-color:var(--gold)}
+.month-cell .m-name{font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut)}
+.month-cell .m-sum{font-family:var(--mono);font-size:14px;margin-top:6px}
+.month-cell.filled{background:#fbf6e7;border-color:#e4cf8e}
+.section-title{display:flex;align-items:center;gap:10px;margin:26px 0 10px}
+.section-title h2{margin:0}
+.section-title .rule{flex:1;height:1px;background:var(--line)}
+
+canvas.chart{width:100%;height:260px}
+.chart-legend{display:flex;gap:16px;font-size:12.5px;color:var(--mut);margin-top:8px;flex-wrap:wrap}
+.chart-legend .sw{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.hint{font-size:12.5px;color:var(--mut)}
+.warn-note{background:#fdf6e3;border:1px solid #ecd9a0;border-radius:6px;padding:10px 14px;font-size:13px;margin:10px 0}
